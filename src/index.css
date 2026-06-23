@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-background: #051424;
+  --color-brand-surface: #051424;
+  --color-brand-surface-dim: #051424;
+  --color-brand-surface-bright: #2c3a4c;
+  --color-brand-surface-lowest: #010f1f;
+  --color-brand-surface-low: #0d1c2d;
+  --color-brand-surface-container: #122131;
+  --color-brand-surface-high: #1c2b3c;
+  --color-brand-surface-highest: #273647;
+  --color-brand-on-surface: #d4e4fa;
+  --color-brand-on-surface-variant: #c6c6cd;
+  
+  --color-brand-primary: #bec6e0;
+  --color-brand-on-primary: #283044;
+  --color-brand-primary-container: #0f172a;
+  --color-brand-on-primary-container: #798098;
+  
+  --color-brand-secondary: #4cd7f6;
+  --color-brand-on-secondary: #003640;
+  --color-brand-secondary-container: #03b5d3;
+  --color-brand-on-secondary-container: #00424e;
+  
+  --color-brand-tertiary: #bcc7de;
+  --color-brand-on-tertiary: #263143;
+  --color-brand-tertiary-container: #0c1829;
+  
+  --color-brand-outline: #909097;
+  --color-brand-outline-variant: #45464d;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist', ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #051424;
+  color: #d4e4fa;
+  font-family: var(--font-sans);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(18, 33, 49, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(144, 144, 151, 0.12);
+  box-shadow: 0 8px 32px 0 rgba(1, 15, 31, 0.25);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(28, 43, 60, 0.65);
+  border-color: rgba(76, 215, 246, 0.35);
+  box-shadow: 0 12px 40px 0 rgba(76, 215, 246, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Neon glow animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px 0px rgba(76, 215, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px 4px rgba(76, 215, 246, 0.55);
+  }
+}
+
+.neon-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #051424;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c2b3c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4cd7f6;
+}
+
+/* Utilities for smooth typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Fade in animation */
+.fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
